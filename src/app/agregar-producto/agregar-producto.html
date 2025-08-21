@@ -1,0 +1,87 @@
+<div class="container">
+  <!-- Titulo Page-->
+  <div class="container text-center" style="margin: 30px">
+    <h3>Agregar Producto</h3>
+  </div>
+
+  <!-- Formulario Agregar Producto -->
+ <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+    <div class="mb-3">
+      <label for="descripcion" class="form-label">Descripcion</label>
+      <input
+        type="text"
+        class="form-control"
+        id="descripcion"
+        name="descripcion"
+        required
+        [(ngModel)]="producto.descripcion"
+        #descripcionInput="ngModel"
+      />
+      @if (descripcionInput.invalid && (descripcionInput.dirty || descripcionInput.touched)) {
+        <div class="text-danger">
+          @if (descripcionInput.errors?.['required']) {
+            <div>
+              Por favor, introduce la descripción.
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="precio" class="form-label">Precio</label>
+      <input
+        type="number"
+        step="any"
+        class="form-control"
+        id="precio"
+        name="precio"
+        required
+        [(ngModel)]="producto.precio"
+        #precioInput="ngModel"
+      />
+      @if (precioInput.invalid && (precioInput.dirty || precioInput.touched)) {
+        <div class="text-danger">
+          @if (precioInput.errors?.['required']) {
+            <div>
+              Por favor, introduce el precio.
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="existencia" class="form-label">Existencia</label>
+      <input
+        type="number"
+        class="form-control"
+        id="existencia"
+        name="existencia"
+        required
+        [(ngModel)]="producto.existencia"
+        #existenciaInput="ngModel"
+      />
+      @if (existenciaInput.invalid && (existenciaInput.dirty || existenciaInput.touched)) {
+        <div class="text-danger">
+          @if (existenciaInput.errors?.['required']) {
+            <div>
+              Por favor, introduce la existencia.
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="text-center">
+      <button
+        type="submit"
+        class="btn btn-warning btn-sm me-3"
+        [disabled]="productForm.invalid"
+      >
+        Agregar
+      </button>
+      <a href="/" class="btn btn-danger btn-sm">Regresar</a>
+    </div>
+  </form>
+</div>
